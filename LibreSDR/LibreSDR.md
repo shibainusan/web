@@ -78,7 +78,7 @@ iio_info.exe -u ip:192.168.2.131
 SMAケーブルでTX1 port ---> RX1 portに折り返して信号見れる。
 Zero-IFなので帯域センター周波数では送信も受信もできない。なのでDDSで500KHzオフセットしたCWを吹かせる。
 
-File---> New plotでお城画面が開く。Captureすると、それっぽい波形が出た。
+File---> New plotでオシロ画面が開く。Captureすると、それっぽい波形が出た。
 ![alt text](2026-09-23_18_39_05.png)
 
 FFTでも見てみる。ちゃんと+500KHzにピークが立っている。
@@ -105,8 +105,9 @@ cma: number of available pages: 187@69+189@4163+189@8259+4029@12355=> 4594 free 
 ```
 
 とりあえずそれっぽい波形は取れたが若干怪しい。 [WiFi24G_100ms20Msps16bit.raw](./WiFi24G_100ms20Msps16bit.raw)  
+↑なんかレベルが低いと思ってたが、ADC生出力の12bitがそのままIQ出力されてた。勝手に16bit拡張されてると思ってた。
 
-![alt text](./2026-09-23_08_38_14.png)
+![alt text](./2026-10-03_11_07_40.png)
 
 ## 解析
 
@@ -148,3 +149,6 @@ IIO context
 │   ├── voltage0:  (input, index: 0, format: le:S12/16>>0) RX1 BB
 │   ├── voltage1:  (input, index: 1, format: le:S12/16>>0) RX2 BB
 ```
+
+## レベル関係
+
