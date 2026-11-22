@@ -139,16 +139,55 @@ IIO context
 │   ├── out:  (input, WARN:iio_channel_get_type()=UNKNOWN) 謎
 ├── device1: xadc  vccoddrとか電圧モニタ関連なので省略
 ├── device2: cf-ad9361-dds-core-lpc (buffer capable) Tx Baseband関連
-│   ├── voltage0:  (output, index: 0, format: le:S16/16>>0) TX1のBB
-│   ├── voltage1:  (output, index: 1, format: le:S16/16>>0) TX2のBB
+│   ├── voltage0:  (output, index: 0, format: le:S16/16>>0) TX1のIch
+│   ├── voltage1:  (output, index: 1, format: le:S16/16>>0) TX1のQch
 │   ├── altvoltage0: TX1_I_F1 (output)  この辺の設定でVCW出せる模様
 │   ├── altvoltage1: TX1_I_F2 (output)
 │   ├── altvoltage2: TX1_Q_F1 (output)
 │   ├── altvoltage3: TX1_Q_F2 (output)
 ├── device3: cf-ad9361-lpc (buffer capable)  Rx Baseband関連
-│   ├── voltage0:  (input, index: 0, format: le:S12/16>>0) RX1 BB
-│   ├── voltage1:  (input, index: 1, format: le:S12/16>>0) RX2 BB
+│   ├── voltage0:  (input, index: 0, format: le:S12/16>>0) RX1 Ich
+│   ├── voltage1:  (input, index: 1, format: le:S12/16>>0) RX1 Qch
 ```
 
-## レベル関係
+ITIRしかない。Web管理画面のPersistent --> modeを”2r2t”にして再起動。
+
+```
+IIO context
+├── device0: ad9361-phy  主にAnalogまわりの設定
+│   ├── voltage0:  (input)  受信GainとかRF BW,サンプリング周波数とか
+│   ├── voltage0:  (output) 送信GainとかRF BW.サンプリング周波数とか
+│   ├── voltage2:  (input)  なんか変 謎
+│   ├── voltage2:  (output) なんか変 謎
+│   ├── voltage3:  (output) 謎
+│   ├── altvoltage0: RX_LO (output)  受信周波数関連
+│   ├── altvoltage1: TX_LO (output)  送信周波数関連
+│   ├── temp0:  (input)  温度モニタぽい
+│   ├── out:  (input, WARN:iio_channel_get_type()=UNKNOWN) 謎
+├── device1: xadc  vccoddrとか電圧モニタ関連なので省略
+├── device2: cf-ad9361-dds-core-lpc (buffer capable) Tx Baseband関連
+│   ├── voltage0:  (output, index: 0, format: le:S16/16>>0) TX1のIch
+│   ├── voltage1:  (output, index: 1, format: le:S16/16>>0) TX1のQch
+│   ├── voltage2:  (output, index: 2, format: le:S16/16>>0) TX2のIch
+│   ├── voltage3:  (output, index: 3, format: le:S16/16>>0) TX2のQch
+│   ├── altvoltage0: TX1_I_F1 (output)  この辺の設定でVCW出せる模様
+│   ├── altvoltage1: TX1_I_F2 (output)
+│   ├── altvoltage2: TX1_Q_F1 (output)
+│   ├── altvoltage3: TX1_Q_F2 (output)
+│   ├── altvoltage4: TX2_I_F1 (output) 
+│   ├── altvoltage5: TX2_I_F2 (output)
+│   ├── altvoltage6: TX2_Q_F1 (output)
+│   ├── altvoltage7: TX2_Q_F2 (output)
+├── device3: cf-ad9361-lpc (buffer capable)  Rx Baseband関連
+│   ├── voltage0:  (input, index: 0, format: le:S12/16>>0) RX1 Ich
+│   ├── voltage1:  (input, index: 1, format: le:S12/16>>0) RX1 Qch
+│   ├── voltage2:  (input, index: 2, format: le:S12/16>>0) RX2 Ich
+│   ├── voltage3:  (input, index: 3, format: le:S12/16>>0) RX2 Qch
+```
+
+RX2とTX2が生えた。
+
+## レベル関係（大体）
+
+1GHz -20dBmで出して ---> -28dBFS で受かる。
 

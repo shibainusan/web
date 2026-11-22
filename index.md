@@ -2,6 +2,10 @@
 
 おっさんが人力で生成しています。
 
+## 中華LNA
+
+[アリエクで買ったLNAをアリエクで買ったVNAで調子を見た。](rfcomponents/lnas.html)
+
 ## LibreSDRとそのパチモノHamGeek AD9363
 
 - [使い方メモ](LibreSDR/LibreSDR.html)

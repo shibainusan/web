@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>&#x30a2;&#x30ea;&#x30a8;&#x30af;&#x3067;&#x8cb7;&#x3063;&#x305f;LNA&#x3092;&#x30a2;&#x30ea;&#x30a8;&#x30af;&#x3067;&#x8cb7;&#x3063;&#x305f;VNA&#x3067;&#x8abf;&#x5b50;&#x3092;&#x898b;&#x305f;</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <span id="markdown-mermaid" aria-hidden="true" data-config="{&quot;darkModeTheme&quot;:&quot;vscode&quot;,&quot;lightModeTheme&quot;:&quot;vscode&quot;,&quot;maxTextSize&quot;:50000,&quot;clickDrag&quot;:&quot;alt&quot;,&quot;showControls&quot;:&quot;onHoverOrFocus&quot;,&quot;resizable&quot;:true,&quot;maxHeight&quot;:&quot;&quot;}"></span>
+				<h1 id="アリエクで買ったlnaをアリエクで買ったvnaで調子を見た">アリエクで買ったLNAをアリエクで買ったVNAで調子を見た</h1>
+<p>VNAはおなじみzeenko LiteVNA。アッテネータもアリエクで買った。<br>
+ケーブルとかコネクタ類は大体JX Storeで買っている。 <a href="https://ja.aliexpress.com/store/210862">https://ja.aliexpress.com/store/210862</a></p>
+<h2 id="セットアップ">セットアップ</h2>
+<p>LNAのINに30dBのATT入れてます。<br>
+<img src="testsetup.jpg" alt="alt text"></p>
+<p>まずはTHRU経路をそのまま測定<br>
+<img src="S21noCAL.png" alt="alt text"></p>
+<p>NanoVNA-App側でSOLT校正<br>
+<img src="S21SOLT30dbATT.png" alt="alt text"></p>
+<h2 id="結果">結果</h2>
+<h3 id="zeenko-zk06-bm">Zeenko ZK06-BM</h3>
+<p>バッテリ内臓タイプ。
+<a href="https://ja.aliexpress.com/item/1005007657180668.html">https://ja.aliexpress.com/item/1005007657180668.html</a></p>
+<p>Specを画像で貼るのはやめてほしいっす。</p>
+<table>
+<thead>
+<tr>
+<th>Gain</th>
+<th>Noise Figure</th>
+<th>OP1dB</th>
+<th>OIP3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2dB @ 100kHz</td>
+<td>2.3dB @ 10MHz</td>
+<td>16dBm @ 10MHz</td>
+<td>26dBm @ 10MHz</td>
+</tr>
+<tr>
+<td>21dB @ 5MHz</td>
+<td>0.8dB @ 100MHz</td>
+<td>12dBm @ 100MHz</td>
+<td>31dBm @ 100MHz</td>
+</tr>
+<tr>
+<td>25.5dB @ 10MHz</td>
+<td>0.6dB @ 1GHz</td>
+<td>18dBm @ 1GHz</td>
+<td>31dBm @ 1GHz</td>
+</tr>
+<tr>
+<td>24.5dB @ 100MHz</td>
+<td>0.7dB @ 2GHz</td>
+<td>18dBm @ 2GHz</td>
+<td>30dBm @ 2GHz</td>
+</tr>
+<tr>
+<td>21.5dB @ 1GHz</td>
+<td>0.7dB @ 3GHz</td>
+<td>18dBm @ 3GHz</td>
+<td>31dBm @ 3GHz</td>
+</tr>
+<tr>
+<td>21dB @ 2GHz</td>
+<td>0.7dB @ 4GHz</td>
+<td>18dBm @ 4GHz</td>
+<td>28dBm @ 4GHz</td>
+</tr>
+<tr>
+<td>20dB @ 3GHz</td>
+<td>0.8dB @ 5GHz</td>
+<td>17dBm @ 5GHz</td>
+<td>27dBm @ 5GHz</td>
+</tr>
+<tr>
+<td>19.5dB @ 4GHz</td>
+<td>1.0dB @ 6GHz</td>
+<td>16dBm @ 6GHz</td>
+<td>24dBm @ 6GHz</td>
+</tr>
+<tr>
+<td>19dB @ 5GHz</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>18dB @ 6GHz</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Charging: 210mA<br>
+Total: 250mA<br>
+Battery life: 6 hours<br>
+Can be used to replace QPL9503, QPL9504 modules ←じゃあAmp何が乗っているんだよ？</p>
+<p><img src="ZK06-BM_PCB.jpg" alt="alt text">
+頑張ってチップの刻印を読むと 809A B801 と読めたのでGoogle AI先生に聞くと、<br>
+Gainsil（聚洵半導体）製の広帯域LNA「GSL809AD」である可能性が非常に高いです。</p>
+<p><a href="https://www.sdsxchip.com/uploads/soft/20220406/1-220406225025345.pdf">https://www.sdsxchip.com/uploads/soft/20220406/1-220406225025345.pdf</a></p>
+<p>多少ウネっているけどいいんじゃないでしょうか？</p>
+<p><img src="ZK06-BMfreqres.png" alt="alt text"></p>
+<h3 id="産廃-tqp3m9037">産廃 TQP3M9037</h3>
+<p>あちこちで売っている金色に光る100K-6GHz 20dBゲインのアンプ(自称)。バッテリ内蔵。<br>
+4Gこえるとゲインがマイナスになるので使えない。</p>
+<p><img src="TQP3M9037-LNA-V2freqres.png" alt="alt text"></p>
+<h3 id="謎基板-mini-circuits-era-2smもしくはその中華版">謎基板 Mini-Circuits ERA-2SM+もしくはその中華版</h3>
+<p>USBで宮殿するタイプ。<br>
+Google AIモードに基板写真食わせたらAmpはMini-Circuits ERA-2SM+もしくはその中華版 とのこと。<br>
+本当にMini-Circuit謹製ならそこをセールスポイントとして推してくるはずなんで、まあ、互換品なんだろうなあ。</p>
+<p><img src="ERA-2SM+PCB.jpg" alt="alt text"></p>
+<p><a href="https://ja.aliexpress.com/item/1005012176292027.html">https://ja.aliexpress.com/item/1005012176292027.html</a></p>
+<table>
+<thead>
+<tr>
+<th>param</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frequency Range</td>
+<td>10MHz-6GHz</td>
+</tr>
+<tr>
+<td>Gain</td>
+<td>20dB typical</td>
+</tr>
+<tr>
+<td>P1dB Output</td>
+<td>+12dBm @2GHz</td>
+</tr>
+<tr>
+<td>Noise Figure</td>
+<td>4.5dB</td>
+</tr>
+<tr>
+<td>Operating Current</td>
+<td>75mA</td>
+</tr>
+<tr>
+<td>Dimensions</td>
+<td>46×30×12mm</td>
+</tr>
+</tbody>
+</table>
+<p>いい感じ。NF4.5dBあるけど。<br>
+<img src="ERA-2SM+freqres.png" alt="alt text"></p>
+
+            
+            
+        </body>
+        </html>
