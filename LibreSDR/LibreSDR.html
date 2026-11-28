@@ -278,7 +278,91 @@ cma: number of available pages: 187@69+189@4163+189@8259+4029@12355=&gt; 4594 fr
 </code></pre>
 <p>RX2とTX2が生えた。</p>
 <h2 id="レベル関係大体">レベル関係（大体）</h2>
-<p>1GHz -20dBmで出して ---&gt; -28dBFS で受かる。</p>
+<p>LiteVNAからCWを-10dBmで出して、30dB ATTを噛ます。--&gt; -40dBmでLibreSDRに入れる。<br>
+OFDM受信をもくろんでいるのでPAPRマージン見込んで-16dBFSくらいになるようにGainを調整する。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">Freq[GHz]</th>
+<th style="text-align:center">Gain[dB]</th>
+<th style="text-align:center">RxLev[dBFS]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:center">30</td>
+<td style="text-align:center">-15</td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td style="text-align:center">55</td>
+<td style="text-align:center">-17</td>
+</tr>
+<tr>
+<td style="text-align:center">3</td>
+<td style="text-align:center">50</td>
+<td style="text-align:center">-17</td>
+</tr>
+<tr>
+<td style="text-align:center">4</td>
+<td style="text-align:center">40</td>
+<td style="text-align:center">-16</td>
+</tr>
+<tr>
+<td style="text-align:center">5</td>
+<td style="text-align:center">40</td>
+<td style="text-align:center">-14</td>
+</tr>
+<tr>
+<td style="text-align:center">6</td>
+<td style="text-align:center">40</td>
+<td style="text-align:center">-16</td>
+</tr>
+</tbody>
+</table>
+<p>-60dBmでLibreSDRに入れた場合</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">Freq[GHz]</th>
+<th style="text-align:center">Gain[dB]</th>
+<th style="text-align:center">RxLev[dBFS]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:center">50</td>
+<td style="text-align:center">-15</td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td style="text-align:center">70</td>
+<td style="text-align:center">-16</td>
+</tr>
+<tr>
+<td style="text-align:center">3</td>
+<td style="text-align:center">70</td>
+<td style="text-align:center">-15</td>
+</tr>
+<tr>
+<td style="text-align:center">4</td>
+<td style="text-align:center">60</td>
+<td style="text-align:center">-16</td>
+</tr>
+<tr>
+<td style="text-align:center">5</td>
+<td style="text-align:center">55</td>
+<td style="text-align:center">-17</td>
+</tr>
+<tr>
+<td style="text-align:center">6</td>
+<td style="text-align:center">58</td>
+<td style="text-align:center">-16</td>
+</tr>
+</tbody>
+</table>
 
             
             
