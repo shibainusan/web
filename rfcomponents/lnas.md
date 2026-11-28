@@ -60,7 +60,7 @@ https://www.sdsxchip.com/uploads/soft/20220406/1-220406225025345.pdf
 
 ### 謎基板 Mini-Circuits ERA-2SM+もしくはその中華版
 
-USBで宮殿するタイプ。  
+USBで給電するタイプ。  
 Google AIモードに基板写真食わせたらAmpはMini-Circuits ERA-2SM+もしくはその中華版 とのこと。  
 本当にMini-Circuit謹製ならそこをセールスポイントとして推してくるはずなんで、まあ、互換品なんだろうなあ。  
 

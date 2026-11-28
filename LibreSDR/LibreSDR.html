@@ -192,7 +192,7 @@
 <img src="2026-09-23_18_31_19.png" alt="alt text"></p>
 <p>SMAケーブルでTX1 port ---&gt; RX1 portに折り返して信号見れる。
 Zero-IFなので帯域センター周波数では送信も受信もできない。なのでDDSで500KHzオフセットしたCWを吹かせる。</p>
-<p>File---&gt; New plotでお城画面が開く。Captureすると、それっぽい波形が出た。
+<p>File---&gt; New plotでオシロ画面が開く。Captureすると、それっぽい波形が出た。
 <img src="2026-09-23_18_39_05.png" alt="alt text"></p>
 <p>FFTでも見てみる。ちゃんと+500KHzにピークが立っている。
 <img src="2026-09-23_18_41_34.png" alt="alt text"></p>
@@ -208,8 +208,9 @@ Zero-IFなので帯域センター周波数では送信も受信もできない�
 <pre><code class="language-bash">cma: __cma_alloc: reserved: alloc failed, req-size: 3907 pages, ret: -12
 cma: number of available pages: 187@69+189@4163+189@8259+4029@12355=&gt; 4594 free of 16384 total pages
 </code></pre>
-<p>とりあえずそれっぽい波形は取れたが若干怪しい。 <a href="./WiFi24G_100ms20Msps16bit.raw">WiFi24G_100ms20Msps16bit.raw</a></p>
-<p><img src="./2026-09-23_08_38_14.png" alt="alt text"></p>
+<p>とりあえずそれっぽい波形は取れたが若干怪しい。 <a href="./WiFi24G_100ms20Msps16bit.raw">WiFi24G_100ms20Msps16bit.raw</a><br>
+↑なんかレベルが低いと思ってたが、ADC生出力の12bitがそのままIQ出力されてた。勝手に16bit拡張されてると思ってた。</p>
+<p><img src="./2026-10-03_11_07_40.png" alt="alt text"></p>
 <h2 id="解析">解析</h2>
 <p>ADIのデータシートより <a href="https://www.analog.com/media/en/technical-documentation/data-sheets/ad9361.pdf">https://www.analog.com/media/en/technical-documentation/data-sheets/ad9361.pdf</a></p>
 <p>2RX+2TX構成だが、LOはTX/RXでそれぞれ1個しかない。いわゆるFDD 2x2MIMO構成。<br>
@@ -233,16 +234,51 @@ cma: number of available pages: 187@69+189@4163+189@8259+4029@12355=&gt; 4594 fr
 │   ├── out:  (input, WARN:iio_channel_get_type()=UNKNOWN) 謎
 ├── device1: xadc  vccoddrとか電圧モニタ関連なので省略
 ├── device2: cf-ad9361-dds-core-lpc (buffer capable) Tx Baseband関連
-│   ├── voltage0:  (output, index: 0, format: le:S16/16&gt;&gt;0) TX1のBB
-│   ├── voltage1:  (output, index: 1, format: le:S16/16&gt;&gt;0) TX2のBB
+│   ├── voltage0:  (output, index: 0, format: le:S16/16&gt;&gt;0) TX1のIch
+│   ├── voltage1:  (output, index: 1, format: le:S16/16&gt;&gt;0) TX1のQch
 │   ├── altvoltage0: TX1_I_F1 (output)  この辺の設定でVCW出せる模様
 │   ├── altvoltage1: TX1_I_F2 (output)
 │   ├── altvoltage2: TX1_Q_F1 (output)
 │   ├── altvoltage3: TX1_Q_F2 (output)
 ├── device3: cf-ad9361-lpc (buffer capable)  Rx Baseband関連
-│   ├── voltage0:  (input, index: 0, format: le:S12/16&gt;&gt;0) RX1 BB
-│   ├── voltage1:  (input, index: 1, format: le:S12/16&gt;&gt;0) RX2 BB
+│   ├── voltage0:  (input, index: 0, format: le:S12/16&gt;&gt;0) RX1 Ich
+│   ├── voltage1:  (input, index: 1, format: le:S12/16&gt;&gt;0) RX1 Qch
 </code></pre>
+<p>ITIRしかない。Web管理画面のPersistent --&gt; modeを”2r2t”にして再起動。</p>
+<pre><code>IIO context
+├── device0: ad9361-phy  主にAnalogまわりの設定
+│   ├── voltage0:  (input)  受信GainとかRF BW,サンプリング周波数とか
+│   ├── voltage0:  (output) 送信GainとかRF BW.サンプリング周波数とか
+│   ├── voltage2:  (input)  なんか変 謎
+│   ├── voltage2:  (output) なんか変 謎
+│   ├── voltage3:  (output) 謎
+│   ├── altvoltage0: RX_LO (output)  受信周波数関連
+│   ├── altvoltage1: TX_LO (output)  送信周波数関連
+│   ├── temp0:  (input)  温度モニタぽい
+│   ├── out:  (input, WARN:iio_channel_get_type()=UNKNOWN) 謎
+├── device1: xadc  vccoddrとか電圧モニタ関連なので省略
+├── device2: cf-ad9361-dds-core-lpc (buffer capable) Tx Baseband関連
+│   ├── voltage0:  (output, index: 0, format: le:S16/16&gt;&gt;0) TX1のIch
+│   ├── voltage1:  (output, index: 1, format: le:S16/16&gt;&gt;0) TX1のQch
+│   ├── voltage2:  (output, index: 2, format: le:S16/16&gt;&gt;0) TX2のIch
+│   ├── voltage3:  (output, index: 3, format: le:S16/16&gt;&gt;0) TX2のQch
+│   ├── altvoltage0: TX1_I_F1 (output)  この辺の設定でVCW出せる模様
+│   ├── altvoltage1: TX1_I_F2 (output)
+│   ├── altvoltage2: TX1_Q_F1 (output)
+│   ├── altvoltage3: TX1_Q_F2 (output)
+│   ├── altvoltage4: TX2_I_F1 (output) 
+│   ├── altvoltage5: TX2_I_F2 (output)
+│   ├── altvoltage6: TX2_Q_F1 (output)
+│   ├── altvoltage7: TX2_Q_F2 (output)
+├── device3: cf-ad9361-lpc (buffer capable)  Rx Baseband関連
+│   ├── voltage0:  (input, index: 0, format: le:S12/16&gt;&gt;0) RX1 Ich
+│   ├── voltage1:  (input, index: 1, format: le:S12/16&gt;&gt;0) RX1 Qch
+│   ├── voltage2:  (input, index: 2, format: le:S12/16&gt;&gt;0) RX2 Ich
+│   ├── voltage3:  (input, index: 3, format: le:S12/16&gt;&gt;0) RX2 Qch
+</code></pre>
+<p>RX2とTX2が生えた。</p>
+<h2 id="レベル関係大体">レベル関係（大体）</h2>
+<p>1GHz -20dBmで出して ---&gt; -28dBFS で受かる。</p>
 
             
             
